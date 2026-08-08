@@ -55,7 +55,7 @@ if (fs.existsSync(eventsPath)) {
 const token = (process.env.DISCORD_TOKEN || '').trim();
 const clientId = (process.env.CLIENT_ID || '').trim();
 
-client.once('ready', async () => {
+const onReady = async () => {
   console.log('==========================================');
   console.log(`🤖 Bot Discord Berhasil Login sebagai: ${client.user.tag}`);
   console.log('==========================================');
@@ -77,6 +77,9 @@ client.once('ready', async () => {
       console.error('❌ Terjadi kesalahan saat registrasi Slash Commands:', error);
     }
   }
-});
+};
+
+client.once('ready', onReady);
+client.once('clientReady', onReady);
 
 client.login(token);

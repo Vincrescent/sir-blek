@@ -19,7 +19,6 @@ function createProgressBar(current, max, length = 10, fillChar = '█', emptyCha
 function renderCombatEmbed(session) {
   const { enemy, player, logs, isBoss } = session;
   const playerClass = classes[player.classId] || classes.novice;
-  const isGodUser = player.userId === '379604922716389408';
 
   const enemyHpBar = createProgressBar(enemy.hp, enemy.maxHp, 10, '🟥', '░');
   const enemyStaggerBar = createProgressBar(enemy.stagger, enemy.maxStagger, 10, '🌀', '░');
@@ -81,6 +80,26 @@ function buildCombatButtons(session) {
     .setStyle(ButtonStyle.Secondary);
 
   return new ActionRowBuilder().addComponents(btn1, btn2, btnUlt, btnPot);
+}
+
+async function safeUpdateCombatMessage(interaction, data) {
+  try {
+    if (interaction.isButton && interaction.isButton()) {
+      if (!interaction.replied && !interaction.deferred) {
+        return await interaction.update(data);
+      }
+    }
+  } catch (err) {
+    // If interaction token expired (10062), fallback to editing the message directly
+  }
+
+  try {
+    if (interaction.message && typeof interaction.message.edit === 'function') {
+      return await interaction.message.edit(data);
+    }
+  } catch (msgErr) {
+    console.error('Error editing message directly:', msgErr.message);
+  }
 }
 
 module.exports = {
@@ -199,7 +218,7 @@ module.exports = {
     const session = activeCombatSessions.get(userId);
 
     if (!session) {
-      return interaction.reply({ content: '❌ Tidak ada sesi pertarungan aktif! Ketik `/hunt` atau `/boss` untuk memulai.', ephemeral: true });
+      return interaction.reply({ content: '❌ Sesi pertarungan telah selesai atau kadaluarsa! Ketik `/hunt` atau `/boss` untuk memulai kembali.', ephemeral: true });
     }
 
     const { enemy, player, isBoss } = session;
@@ -310,7 +329,7 @@ module.exports = {
         )
         .setFooter({ text: 'RPG Kingdom 3.0 — Interactive Real-time Combat Engine' });
 
-      return interaction.update({ embeds: [victoryEmbed], components: [] });
+      return safeUpdateCombatMessage(interaction, { embeds: [victoryEmbed], components: [] });
     }
 
     // DEFEAT CHECK
@@ -328,13 +347,13 @@ module.exports = {
         )
         .setFooter({ text: 'RPG Kingdom 3.0 — Defeat & Recovery Engine' });
 
-      return interaction.update({ embeds: [defeatEmbed], components: [] });
+      return safeUpdateCombatMessage(interaction, { embeds: [defeatEmbed], components: [] });
     }
 
     // Next Turn update
     const updatedEmbed = renderCombatEmbed(session);
     const updatedRow = buildCombatButtons(session);
 
-    return interaction.update({ embeds: [updatedEmbed], components: [updatedRow] });
+    return safeUpdateCombatMessage(interaction, { embeds: [updatedEmbed], components: [updatedRow] });
   }
 };
