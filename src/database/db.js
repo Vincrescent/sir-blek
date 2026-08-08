@@ -138,9 +138,15 @@ if (!userCols.includes('quests_completed')) db.exec('ALTER TABLE users ADD COLUM
 if (!userCols.includes('stamina')) db.exec('ALTER TABLE users ADD COLUMN stamina INTEGER DEFAULT 100');
 if (!userCols.includes('max_stamina')) db.exec('ALTER TABLE users ADD COLUMN max_stamina INTEGER DEFAULT 100');
 if (!userCols.includes('inventory_cap')) db.exec('ALTER TABLE users ADD COLUMN inventory_cap INTEGER DEFAULT 20');
+if (!userCols.includes('guild_id')) db.exec('ALTER TABLE users ADD COLUMN guild_id INTEGER DEFAULT NULL');
 
 const wbDmgCols = db.prepare('PRAGMA table_info(world_boss_damage)').all().map(c => c.name);
 if (!wbDmgCols.includes('last_attack')) db.exec('ALTER TABLE world_boss_damage ADD COLUMN last_attack INTEGER DEFAULT 0');
+
+const guildCols = db.prepare('PRAGMA table_info(guilds)').all().map(c => c.name);
+if (!guildCols.includes('gold_bank')) db.exec('ALTER TABLE guilds ADD COLUMN gold_bank INTEGER DEFAULT 0');
+if (!guildCols.includes('exp')) db.exec('ALTER TABLE guilds ADD COLUMN exp INTEGER DEFAULT 0');
+if (!guildCols.includes('leader_id')) db.exec('ALTER TABLE guilds ADD COLUMN leader_id TEXT');
 
 // Inisialisasi Nostra dengan Class Mythic Ksatria Naga
 try {
