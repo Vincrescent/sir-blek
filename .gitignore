@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.local
+*.log
+rpg_database.sqlite
+rpg_database.sqlite-journal
+.system_generated/

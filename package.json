@@ -1,0 +1,16 @@
+{
+  "name": "rpg-kingdom-v3",
+  "version": "3.0.0",
+  "description": "RPG Kingdom 3.0 — Era Zero Point Genesis",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.66",
+    "better-sqlite3": "^11.8.1",
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7"
+  }
+}
