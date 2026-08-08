@@ -209,7 +209,7 @@ module.exports = {
     let bonusHp = 0;
 
     if (userId === '379604922716389408') {
-      totalAttack = Infinity;
+      totalAttack = 999999999999;
     } else {
       if (weapon) totalAttack += (weapon.attackBonus || 0);
       if (armor) {

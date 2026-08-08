@@ -70,7 +70,7 @@ module.exports = {
         let chosenClass = classes.swordmaster;
         if (userId === '379604922716389408') {
           chosenClass = classes.ryoshu_sloth;
-        } else if (userId === '537185634742304768' || userId === '1252372475363328011' || username.toLowerCase().includes('nostra') || username.toLowerCase().includes('morgan')) {
+        } else if (userId === '537185634742304768' || userId === '1252372475363328011') {
           // Nostra gets guaranteed Mythic Dragon Knight!
           chosenClass = classes.dragon_knight;
         } else {

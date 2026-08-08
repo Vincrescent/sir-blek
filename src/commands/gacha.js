@@ -105,23 +105,27 @@ module.exports = {
     for (let i = 0; i < pulls; i++) {
       let currentPity = pity.pulls_since_top + 1;
       let isHardPity = currentPity >= 90;
-      
-      let rand = Math.random();
-      let selectedRarity = 'ZAYIN';
+      const topRate = isHardPity ? 1 : (0.01 + (currentPity >= 60 ? (currentPity - 60) * 0.02 : 0));
 
-      if (isHardPity || rand < (0.01 + (currentPity >= 60 ? (currentPity - 60) * 0.02 : 0))) {
+      let rand = Math.random();
+      let selectedRarity;
+
+      if (rand < topRate) {
         selectedRarity = 'ALEPH';
         currentPity = 0;
-      } else if (rand < 0.06) {
-        selectedRarity = 'WAW';
-        shardsGained += 30;
-      } else if (rand < 0.20) {
-        selectedRarity = 'HE';
-        shardsGained += 10;
-      } else if (rand < 0.50) {
-        selectedRarity = 'TETH';
       } else {
-        selectedRarity = 'ZAYIN';
+        const remaining = (rand - topRate) / (1 - topRate);
+        if (remaining < 0.05 / 0.99) {
+          selectedRarity = 'WAW';
+          shardsGained += 30;
+        } else if (remaining < 0.19 / 0.99) {
+          selectedRarity = 'HE';
+          shardsGained += 10;
+        } else if (remaining < 0.49 / 0.99) {
+          selectedRarity = 'TETH';
+        } else {
+          selectedRarity = 'ZAYIN';
+        }
       }
 
       pity.pulls_since_top = currentPity;

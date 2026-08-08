@@ -31,7 +31,7 @@ module.exports = {
       }
 
       // Nostra gets guaranteed Mythic Dragon Knight!
-      if (userId === '537185634742304768' || userId === '1252372475363328011' || username.toLowerCase().includes('nostra') || username.toLowerCase().includes('morgan')) {
+      if (userId === '537185634742304768' || userId === '1252372475363328011') {
         return classes.dragon_knight;
       }
 
