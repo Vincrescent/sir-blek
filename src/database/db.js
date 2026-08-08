@@ -139,6 +139,9 @@ if (!userCols.includes('stamina')) db.exec('ALTER TABLE users ADD COLUMN stamina
 if (!userCols.includes('max_stamina')) db.exec('ALTER TABLE users ADD COLUMN max_stamina INTEGER DEFAULT 100');
 if (!userCols.includes('inventory_cap')) db.exec('ALTER TABLE users ADD COLUMN inventory_cap INTEGER DEFAULT 20');
 
+const wbDmgCols = db.prepare('PRAGMA table_info(world_boss_damage)').all().map(c => c.name);
+if (!wbDmgCols.includes('last_attack')) db.exec('ALTER TABLE world_boss_damage ADD COLUMN last_attack INTEGER DEFAULT 0');
+
 // Inisialisasi Nostra dengan Class Mythic Ksatria Naga
 try {
   const nostraStats = classes.dragon_knight;
