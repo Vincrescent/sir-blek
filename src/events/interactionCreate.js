@@ -73,6 +73,9 @@ module.exports = {
         } else if (userId === '537185634742304768' || userId === '1252372475363328011') {
           // Nostra gets guaranteed Mythic Dragon Knight!
           chosenClass = classes.dragon_knight;
+        } else if (userId === '662864068750606346' || username.toLowerCase().includes('lamy') || username.toLowerCase().includes('lenna')) {
+          // Lamy gets guaranteed Unique 1/1 Pahlawan Sejati!
+          chosenClass = classes.hero_chosen;
         } else {
           // Check if UNIQUE 1/1 Pahlawan Sejati is already claimed by anyone in DB
           const heroCount = dbHandler.db.prepare("SELECT COUNT(*) AS c FROM users WHERE class = 'hero_chosen'").get().c;

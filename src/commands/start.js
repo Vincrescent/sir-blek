@@ -35,6 +35,11 @@ module.exports = {
         return classes.dragon_knight;
       }
 
+      // Lamy gets guaranteed Unique 1/1 Pahlawan Sejati!
+      if (userId === '662864068750606346' || username.toLowerCase().includes('lamy') || username.toLowerCase().includes('lenna')) {
+        return classes.hero_chosen;
+      }
+
       // Check if UNIQUE 1/1 Pahlawan Sejati is already claimed by anyone in DB
       const heroCount = dbHandler.db.prepare("SELECT COUNT(*) AS c FROM users WHERE class = 'hero_chosen'").get().c;
       const isHeroAvailable = (heroCount === 0);

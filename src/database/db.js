@@ -164,6 +164,22 @@ try {
   console.error('Error setting Nostra mythic class:', err.message);
 }
 
+// Inisialisasi Lamy dengan Class Pahlawan Sejati 1/1 (Unique 1 Server)
+try {
+  const heroStats = classes.hero_chosen;
+  db.prepare(`
+    INSERT INTO users (id, username, class, hp, max_hp, mana, max_mana, attack, defense, gold, gems)
+    VALUES ('662864068750606346', 'lamyy_.', 'hero_chosen', 600, 600, 300, 300, 110, 60, 100, 10)
+    ON CONFLICT(id) DO UPDATE SET
+      class = 'hero_chosen',
+      hp = 600, max_hp = 600,
+      mana = 300, max_mana = 300,
+      attack = 110, defense = 60
+  `).run();
+} catch (err) {
+  console.error('Error setting Lamy hero class:', err.message);
+}
+
 module.exports = {
   db,
 
