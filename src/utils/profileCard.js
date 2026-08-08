@@ -105,14 +105,14 @@ async function generateProfileCard(userStats, avatarUrl) {
 
   const classes = require('../data/classes');
   const classData = classes[userStats.class];
-  const className = isSloth ? 'WARGA DESA 🧑‍🌾 (TANPA CLASS)' : (cleanTextForCanvas(classData ? classData.name : userStats.class) || 'Adventurer');
+  const className = isSloth ? '???!?!?!?!?!?' : (cleanTextForCanvas(classData ? classData.name : userStats.class) || 'Adventurer');
 
   ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 15px Arial, sans-serif';
   ctx.fillText(`CLASS PAHLAWAN: ${className.toUpperCase()}`, textX, headerY + 68);
 
   const rebirthCount = userStats.rebirth_count || userStats.rebirthCount || 0;
   ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 13px Arial, sans-serif';
-  ctx.fillText(isSloth ? '[🌾] REBIRTH 0 WARGA BIASA' : `[⚔️] REBIRTH ${rebirthCount} PAHLAWAN LEGENDARIS`, textX, headerY + 92);
+  ctx.fillText(isSloth ? '[👑] REBIRTH ???!?! ENTITY' : `[⚔️] REBIRTH ${rebirthCount} PAHLAWAN LEGENDARIS`, textX, headerY + 92);
 
   // LEVEL & TIER ANCIENT SCROLL BOXES
   // Level Box

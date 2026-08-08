@@ -246,21 +246,21 @@ module.exports = {
     }
   },
 
-  // EKSKLUSIF SLOTH (CATALYST ENTITY ???!?!?!?)
+  // EKSKLUSIF SLOTH (CATALYST ENTITY ???!?!?!?!?)
   ryoshu_sloth: {
     id: 'ryoshu_sloth',
-    name: 'Ryōshū — Crimson Artisan [???!!?!?] 🩸🎨⚔️',
+    name: '???!?!?!?!?',
     icon: '🩸🎨⚔️',
     element: 'crimson_art',
     exclusiveUserId: '379604922716389408',
-    description: 'Class Eksklusif Entity ???!?!??? — Seniman Darah & Pedang (A.R.T. — Absolute Ruthless Termination).',
+    description: 'Class Eksklusif Entity ???!?!?!?!? — Penguasa Takdir di Balik Selubung Bayangan.',
     baseHp: 50000000000000000000000000,
     baseMana: 1000000000000,
     baseAttack: 1e300,
     baseDefense: 2500000000000000000000000,
     passiveTrait: {
-      name: 'Cataclysmic Catalyst Entity 🩸🎨',
-      description: 'Tidakkah kau lihat? Seluruh pertarungan adalah mahakarya seni darah tak terbatas.'
+      name: 'Takdir Tersembunyi ???!?!?!?!? 🩸🎨',
+      description: 'Kekuatan sejati yang diselimuti tabir misteri demi melindungi sang Dewi.'
     },
     skills: [
       { id: 'ryoshu_1', name: 'S.L.A.S.H.', type: 'Active', cooldown: 0, manaCost: 0, multiplier: 1000000.0, bleedBonus: 99, icon: '🩸⚔️', description: 'Slash. Lopping. All. Sinners. Here. 100,000,000% Crimson Bleed Damage!' }
